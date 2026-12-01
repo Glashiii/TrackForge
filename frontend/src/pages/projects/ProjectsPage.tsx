@@ -1,4 +1,3 @@
-
 import {useSessionStore} from "../../shared/auth/session-store.ts";
 import {useQuery} from "@tanstack/react-query";
 import {getProjects} from "../../shared/api/project-api.ts";
@@ -33,10 +32,15 @@ export default function ProjectsPage() {
 
     return (
         <div className="flex-col">
-            <h1>Projects</h1>
+            <header className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
+                <h1 className="font-bold">Projects</h1>
+                <button type="button" onClick={() => setIsCreateOpen(true)}>
+                    Create project
+                </button>
+            </header>
 
 
-            <div className="grid grid-cols-1 md:grid-cols-2">
+            <div className="flex-col">
                 {projectsQuery.isPending ? (
                     <p>Projects are loading...</p>
                 ) : projectsQuery.isError ? (
@@ -44,16 +48,17 @@ export default function ProjectsPage() {
                 ) : projectsQuery.data.length === 0 ? (
                     <p>No projects yet</p>
                 ) : (
-                    projectsQuery.data.map((project) => (
-                        <ProjectCard project={project} setId={() => setEditingProjectId(project.id)}/>
-                    ))
+                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {projectsQuery.data.map((project) => (
+                            <li key={project.id}>
+                                <ProjectCard project={project} setId={() => setEditingProjectId(project.id)}/>
+                            </li>
+                        ))}
+                    </ul>
+
                 )}
             </div>
 
-
-            <button type="button" onClick={() => setIsCreateOpen(true)}>
-                Create project
-            </button>
 
             <Modal
                 open={isCreateOpen}
