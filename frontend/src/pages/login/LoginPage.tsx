@@ -46,7 +46,7 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="container h-full flex flex-col items-center justify-center pb-15">
+        <div className="container flex flex-1 flex-col items-center justify-center pb-15">
             <h1 className="font-bold text-2xl my-5">TrackForge</h1>
             <form className="flex flex-col "
                   onSubmit={handleSubmit}>
