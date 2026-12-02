@@ -1,8 +1,6 @@
 import {type FormEvent, useState} from "react";
 import {useMutation} from "@tanstack/react-query";
 import {createProject} from "../../shared/api/project-api.ts";
-import {useSessionStore} from "../../shared/auth/session-store.ts";
-import type {ProjectCreateRequest} from "../../shared/api/types/project.ts";
 import {queryClient} from "../../shared/api/query-client.ts";
 
 type CreateProjectFormProps = {
@@ -15,18 +13,8 @@ export default function CreateProjectForm({onCreated}: CreateProjectFormProps) {
     const [projectKey, setProjectKey] = useState<string>("");
     const [projectDescription, setProjectDescription] = useState<string>("");
     const [validationError, setValidationError] = useState<string | null>(null);
-    const accessToken = useSessionStore(
-        (state) => state.tokens?.accessToken,
-    );
-
     const createMutation = useMutation({
-        mutationFn: (request: ProjectCreateRequest) => {
-            if (!accessToken) {
-                throw new Error('No access token');
-            }
-
-            return createProject(request, accessToken)
-        },
+        mutationFn: createProject,
         onSuccess: async () => {
             await queryClient.invalidateQueries({
                 queryKey: ['projects'],

@@ -9,7 +9,6 @@ export default function ProjectPage() {
 
     const navigate = useNavigate();
     const status = useSessionStore((state) => state.status)
-    const accessToken = useSessionStore((state) => state.tokens?.accessToken)
     const projectId = useParams().projectId;
     const projectNumberId = Number(projectId);
     const isValidProjectId = (projectNumberId > 0 && Number.isSafeInteger(projectNumberId));
@@ -17,29 +16,19 @@ export default function ProjectPage() {
     const projectQuery = useQuery({
         queryKey: ["project", projectNumberId],
         queryFn: () => {
-            if (!accessToken) {
-                throw new Error("No token provided");
-            }
-
             if (!isValidProjectId) {
                 throw new Error("Invalid project id");
             }
 
-            return getProjectById(projectNumberId, accessToken)
+            return getProjectById(projectNumberId);
         },
-        enabled: Boolean(status === "authenticated" && accessToken && isValidProjectId),
+        enabled: status === "authenticated" && isValidProjectId,
     });
 
     const error = projectQuery.error;
 
     const deleteMutation = useMutation({
-            mutationFn: () => {
-                if (!accessToken) {
-                    throw new Error('No access token');
-                }
-
-                return deleteProject(projectNumberId, accessToken);
-            },
+            mutationFn: () => deleteProject(projectNumberId),
             onSuccess: async () => {
                 await queryClient.invalidateQueries({
                     queryKey: ['projects'],

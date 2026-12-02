@@ -1,7 +1,6 @@
 import type {ProjectResponse, ProjectUpdateRequest} from "../../shared/api/types/project.ts";
 import {useMutation} from "@tanstack/react-query";
 import {useState} from "react";
-import {useSessionStore} from "../../shared/auth/session-store.ts";
 import {updateProject} from "../../shared/api/project-api.ts";
 import {queryClient} from "../../shared/api/query-client.ts";
 
@@ -15,18 +14,8 @@ export default function UpdateProjectForm({project, onUpdated}: UpdateProjectFor
     const [projectName, setProjectName] = useState<string>(project.name);
     const [projectDescription, setProjectDescription] = useState<string>(project.description ? project.description : "");
     const [validationError, setValidationError] = useState<string | null>(null);
-    const accessToken = useSessionStore(
-        (state) => state.tokens?.accessToken,
-    );
-
     const updateMutation = useMutation({
-            mutationFn: (request: ProjectUpdateRequest) => {
-                if (!accessToken) {
-                    throw new Error('No access token');
-                }
-
-                return updateProject(project.id ,request, accessToken)
-            },
+            mutationFn: (request: ProjectUpdateRequest) => updateProject(project.id, request),
             onSuccess: async () => {
                 await queryClient.invalidateQueries({
                     queryKey: ['projects'],

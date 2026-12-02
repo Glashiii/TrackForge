@@ -12,31 +12,19 @@ import ConfirmDeleteProjectForm from "./ConfirmDeleteProjectForm.tsx";
 export default function ProjectsPage() {
 
     const status = useSessionStore((state) => state.status)
-    const accessToken = useSessionStore((state) => state.tokens?.accessToken)
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     const [editingProjectId, setEditingProjectId] = useState<number | null>(null);
     const [deletingProjectId, setDeletingProjectId] = useState<number | null>(null);
 
     const projectsQuery = useQuery({
         queryKey: ["projects"],
-        queryFn: () => {
-            if (!accessToken) {
-                throw new Error("No token provided");
-            }
-            return getProjects(accessToken)
-        },
-        enabled: Boolean(status === "authenticated" && accessToken),
+        queryFn: getProjects,
+        enabled: status === "authenticated",
     });
 
     const deleteMutation = useMutation({
 
-        mutationFn: (projectId: number) => {
-            if (!accessToken) {
-                throw new Error("No access token")
-            }
-
-            return deleteProject(projectId, accessToken);
-        },
+        mutationFn: deleteProject,
         onSuccess: async () => {
             await queryClient.invalidateQueries({queryKey: ["projects"]});
             setDeletingProjectId(null);
