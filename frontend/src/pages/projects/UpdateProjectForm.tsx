@@ -80,7 +80,7 @@ export default function UpdateProjectForm({project, onUpdated}: UpdateProjectFor
                 <input id="projectDescription" type="text" value={projectDescription} maxLength={255} placeholder={"Description"}
                        onChange={(e) => setProjectDescription(e.target.value)}/>
 
-                <button type="submit" disabled={updateMutation.isPending}>Confirm changes</button>
+                <button className="app-button app-button--primary" type="submit" disabled={updateMutation.isPending}>Confirm changes</button>
             </form>
 
             {validationError && (

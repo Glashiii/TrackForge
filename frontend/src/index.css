@@ -1,1 +1,44 @@
 @import "tailwindcss";
+
+@layer components {
+    .app-link {
+        @apply text-blue-500 underline-offset-4;
+    }
+
+    .app-link:hover {
+        @apply text-blue-600 underline;
+    }
+
+    .app-button {
+        @apply rounded-md border border-gray-300 bg-white px-4 py-2 font-medium;
+    }
+
+    .app-button:enabled:hover {
+        @apply bg-gray-100;
+    }
+
+    .app-button:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    .app-button--primary {
+        @apply bg-blue-500 font-medium text-white;
+    }
+    .app-button--primary:enabled:hover {
+        @apply bg-blue-600 font-medium;
+    }
+
+    .app-button--danger {
+        @apply border-red-400 bg-red-400 text-white;
+    }
+
+    .app-button--danger:enabled:hover {
+        @apply border-red-500 bg-red-500;
+    }
+
+    .app-link:focus-visible,
+    .app-button:focus-visible {
+        outline: 2px solid var(--color-blue-600);
+        outline-offset: 2px;
+    }
+}

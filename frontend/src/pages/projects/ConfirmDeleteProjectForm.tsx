@@ -21,9 +21,9 @@ export default function ConfirmDeleteProjectForm({project, onConfirm, onClose, i
                 <p role="alert" className="text-red-500">Error: {error}</p>
             )}
 
-            <div className="flex pt-4">
-                <button className="flex-1" type="button" disabled={isPending} onClick={onConfirm}>Yes, delete</button>
-                <button className="flex-1" type="button" disabled={isPending} onClick={onClose}>No, discard changes</button>
+            <div className="flex pt-4 gap-5">
+                <button className="app-button app-button--deny flex-1" type="button" disabled={isPending} onClick={onClose}>No, discard changes</button>
+                <button className="app-button app-button--danger flex-1" type="button" disabled={isPending} onClick={onConfirm}>Yes, delete</button>
             </div>
         </div>
     )

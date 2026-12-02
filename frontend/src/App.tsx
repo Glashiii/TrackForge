@@ -10,11 +10,11 @@ function App() {
     const status = useSessionStore((state) => state.status)
 
     return (
-        <div className="flex flex-col items-center justify-start bg-white min-h-screen">
+        <div className="flex flex-col items-center justify-start bg-gray-100 min-h-screen">
             {status !== 'restoring' &&
                 <div className="flex flex-1 flex-col px-4 max-w-6xl w-full">
                     {pathname !== '/login' && <Navigation/>}
-                    <main className="flex flex-1 flex-col justify-start bg-white">
+                    <main className="flex flex-1 flex-col justify-start ">
                         <AppRouter/>
                     </main>
                 </div>
