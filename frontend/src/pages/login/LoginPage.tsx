@@ -46,16 +46,16 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="container flex flex-1 flex-col items-center justify-center pb-15">
+        <div className="flex flex-1 flex-col items-center justify-center pb-15 ">
             <h1 className="font-bold text-2xl my-5">TrackForge</h1>
             <form className="flex flex-col "
                   onSubmit={handleSubmit}>
                 <label htmlFor={"email"}>Email:</label>
-                <input className="border rounded-1" id="email" type="email" onChange={(e) => setEmail(e.target.value)} value={email} required />
+                <input className="app-input" id="email" type="email" onChange={(e) => setEmail(e.target.value)} value={email} required />
                 <label htmlFor={"password"}>Password:</label>
-                <input className="border rounded-1" id="password" type="password" onChange={(e) => setPassword(e.target.value)} value={password} required />
-                <button className="self-center text-white bg-blue-400 hover:bg-blue-500 duration-150 mt-2 w-30
-                    rounded-2xl"
+                <input className="app-input" id="password" type="password" onChange={(e) => setPassword(e.target.value)} value={password} required />
+                <button className="app-button app-button--primary self-center text-white bg-blue-400 hover:bg-blue-500 duration-150 mt-6 w-30
+                    h-10"
                     type="submit" disabled={isSubmitting}>{isSubmitting ? "Logging in" : "Login"}</button>
             </form>
 
