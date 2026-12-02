@@ -3,16 +3,19 @@ import {Link} from "react-router";
 
 type ProjectCardProps = {
     project: ProjectResponse;
-    setId: (id: number) => void;
+    onEdit: () => void;
+    onDelete: () => void;
 }
 
 export default function ProjectCard(projectCardProps: ProjectCardProps ) {
 
     return (
-        <div className="border-2">
-            <h3>{projectCardProps.project.name}</h3>
-            <Link to={`/projects/${projectCardProps.project.id}`}>Go to project {projectCardProps.project.name}</Link>
-            <button onClick={() => {projectCardProps.setId(projectCardProps.project.id)}}>Update</button>
+        <div className="flex flex-col rounded-2xl p-4 bg-white shadow">
+            <h2>Name: {projectCardProps.project.name}</h2>
+            <p>Key: {projectCardProps.project.key}</p>
+            <Link className="hover:text-blue-600" to={`/projects/${projectCardProps.project.id}`}>Go to project {projectCardProps.project.name}</Link>
+            <button onClick={() => {projectCardProps.onEdit()}}>Edit</button>
+            <button onClick={() => {projectCardProps.onDelete()}}>Delete</button>
         </div>
     )
 }
