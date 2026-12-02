@@ -69,15 +69,18 @@ export default function CreateProjectForm({onCreated}: CreateProjectFormProps) {
 
     return (
         <div>
-            <form className={"flex flex-col"} onSubmit={handleSubmit}>
-                <input id="projectName" type="text" value={projectName} maxLength={100} required placeholder={"Name"}
+            <form className="app-form" onSubmit={handleSubmit}>
+                <input className="app-input" id="projectName" type="text" value={projectName}
+                       maxLength={100} required placeholder={"Name"}
                        onChange={(e) => setProjectName(e.target.value)}/>
-                <input id="projectKey" type="text" value={projectKey} required placeholder={"Key"}
+                <input className="app-input" id="projectKey" type="text" value={projectKey} required
+                       placeholder={"Key"}
                        onChange={(e) => setProjectKey(e.target.value)}/>
-                <input id="projectDescription" type="text" value={projectDescription} maxLength={255} placeholder={"Description"}
-                       onChange={(e) => setProjectDescription(e.target.value)}/>
+                <textarea className="app-input" id="projectDescription" rows={4} value={projectDescription}
+                          maxLength={255} placeholder={"Description"}
+                          onChange={(e) => setProjectDescription(e.target.value)}/>
 
-                <button type="submit" disabled={createMutation.isPending}>Create</button>
+                <button className="app-button app-button--primary mt-4" type="submit" disabled={createMutation.isPending}>Create</button>
             </form>
 
             {validationError && (

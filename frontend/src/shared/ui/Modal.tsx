@@ -21,7 +21,7 @@ export default function Modal({open, onClose, title, children,}: ModalProps) {
             <div className="fixed inset-0 overflow-y-auto">
                 <div className="flex min-h-full items-center justify-center p-4">
                     <DialogPanel className="w-full max-w-md rounded-xl bg-white p-6">
-                        <div className="flex justify-between">
+                        <div className="flex justify-between mb-6">
                             <DialogTitle className="text-xl font-bold">
                                 {title}
                             </DialogTitle>

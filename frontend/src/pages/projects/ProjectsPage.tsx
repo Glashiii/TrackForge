@@ -47,24 +47,34 @@ export default function ProjectsPage() {
 
 
     return (
-        <div className="flex-col">
+        <div className="flex flex-col">
             <header
                 className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between pt-4 pb-4">
-                <h1 className="font-bold">Projects</h1>
-                <button className="hover:text-blue-600 duration-150" type="button"
+                <h1 className="font-bold">Projects:</h1>
+                <button className="app-button app-button--primary" type="button"
                         onClick={() => setIsCreateOpen(true)}>
                     Create project
                 </button>
             </header>
 
 
-            <div className="flex-col">
+            <div className="flex flex-col max-w-6xl">
                 {projectsQuery.isPending ? (
-                    <p>Projects are loading...</p>
+                    <p className="items-center">Projects are loading...</p>
                 ) : projectsQuery.isError ? (
-                    <p>{projectsQuery.error.message}</p>
+                    <p className="items-center">{projectsQuery.error.message}</p>
                 ) : projectsQuery.data.length === 0 ? (
-                    <p>No projects yet</p>
+                    <div className="flex flex-col items-center">
+                        <h3>No project yet</h3>
+                        <div className="flex flex-row gap-2">
+                            <p>Let's create new project!</p>
+                            <button className="app-link" type="button"
+                                    onClick={() => setIsCreateOpen(true)}>
+                                Create project
+                            </button>
+                        </div>
+
+                    </div>
                 ) : (
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {projectsQuery.data.map((project) => (

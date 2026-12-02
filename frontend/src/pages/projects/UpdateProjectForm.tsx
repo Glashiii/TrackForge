@@ -62,11 +62,13 @@ export default function UpdateProjectForm({project, onUpdated}: UpdateProjectFor
 
     return (
         <div>
-            <form className={"flex flex-col"} onSubmit={handleSubmit}>
-                <input id="projectName" type="text" value={projectName} maxLength={100} required placeholder={"Name"}
+            <form className={"app-form"} onSubmit={handleSubmit}>
+                <input className="app-input roun" id="projectName" type="text" value={projectName} maxLength={100} required placeholder={"Name"}
                        onChange={(e) => setProjectName(e.target.value)}/>
-                <input className="opacity-25" id="projectKey" type="text" value={project.key} disabled={true} required placeholder={"Key"} title={"Project key cannot be changed"}/>
-                <input id="projectDescription" type="text" value={projectDescription} maxLength={255} placeholder={"Description"}
+                <p className="app-input opacity-25" title={"Project key cannot be changed"}>
+                   {project.key}
+                </p>
+                <input className="app-input" id="projectDescription" type="text" value={projectDescription} maxLength={255} placeholder={"Description"}
                        onChange={(e) => setProjectDescription(e.target.value)}/>
 
                 <button className="app-button app-button--primary" type="submit" disabled={updateMutation.isPending}>Confirm changes</button>
