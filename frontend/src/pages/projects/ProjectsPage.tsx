@@ -58,13 +58,13 @@ export default function ProjectsPage() {
             </header>
 
 
-            <div className="flex flex-col max-w-6xl">
+            <div className="flex flex-col">
                 {projectsQuery.isPending ? (
-                    <p className="items-center">Projects are loading...</p>
+                    <p role="status" className="text-center">Projects are loading...</p>
                 ) : projectsQuery.isError ? (
-                    <p className="items-center">{projectsQuery.error.message}</p>
+                    <p role="alert" className="text-center">{projectsQuery.error.message}</p>
                 ) : projectsQuery.data.length === 0 ? (
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col w-full items-center">
                         <h3>No project yet</h3>
                         <div className="flex flex-row gap-2">
                             <p>Let's create new project!</p>
