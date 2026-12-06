@@ -70,12 +70,19 @@ export default function CreateProjectForm({onCreated}: CreateProjectFormProps) {
     return (
         <div>
             <form className="app-form" onSubmit={handleSubmit}>
+                <label htmlFor="projectName">Name:</label>
                 <input className="app-input" id="projectName" type="text" value={projectName}
                        maxLength={100} required placeholder={"Name"}
                        onChange={(e) => setProjectName(e.target.value)}/>
-                <input className="app-input" id="projectKey" type="text" value={projectKey} required
+                <label htmlFor="projectKey">Key:</label>
+                <input className="app-input" id="projectKey" type="text" aria-describedby="project-key-hint" value={projectKey} required
                        placeholder={"Key"}
                        onChange={(e) => setProjectKey(e.target.value)}/>
+                <p id="project-key-hint" className="text-sm text-gray-400">
+                    Use 2–10 characters. Start with A–Z, then use A–Z or 0–9.
+                    Example: DEMO1.
+                </p>
+                <label htmlFor="projectDescription">Description:</label>
                 <textarea className="app-input" id="projectDescription" rows={4} value={projectDescription}
                           maxLength={255} placeholder={"Description"}
                           onChange={(e) => setProjectDescription(e.target.value)}/>

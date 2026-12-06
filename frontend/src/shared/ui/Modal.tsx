@@ -26,7 +26,7 @@ export default function Modal({open, onClose, title, children,}: ModalProps) {
                                 {title}
                             </DialogTitle>
 
-                            <button type="button" onClick={onClose}>
+                            <button type="button" onClick={onClose} aria-label="Close dialog">
                                 X
                             </button>
                         </div>

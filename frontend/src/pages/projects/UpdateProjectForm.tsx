@@ -63,13 +63,17 @@ export default function UpdateProjectForm({project, onUpdated}: UpdateProjectFor
     return (
         <div>
             <form className={"app-form"} onSubmit={handleSubmit}>
-                <input className="app-input roun" id="projectName" type="text" value={projectName} maxLength={100} required placeholder={"Name"}
+                <label htmlFor="editProjectName">Name:</label>
+                <input className="app-input roun" id="editProjectName" type="text" value={projectName} maxLength={100} required placeholder={"Name"}
                        onChange={(e) => setProjectName(e.target.value)}/>
+                <p>Key:</p>
                 <p className="app-input opacity-25" title={"Project key cannot be changed"}>
                    {project.key}
                 </p>
-                <input className="app-input" id="projectDescription" type="text" value={projectDescription} maxLength={255} placeholder={"Description"}
-                       onChange={(e) => setProjectDescription(e.target.value)}/>
+                <label htmlFor="editProjectDescription">Description:</label>
+                <textarea className="app-input" id="editProjectDescription" rows={4} value={projectDescription}
+                          maxLength={255} placeholder={"Description"}
+                          onChange={(e) => setProjectDescription(e.target.value)}/>
 
                 <button className="app-button app-button--primary" type="submit" disabled={updateMutation.isPending}>Confirm changes</button>
             </form>
