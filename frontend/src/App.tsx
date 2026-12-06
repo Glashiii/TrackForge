@@ -13,7 +13,7 @@ function App() {
         <div className="flex flex-col items-center justify-start bg-gray-100 min-h-screen">
             {status !== 'restoring' &&
                 <div className="flex flex-1 flex-col w-full">
-                    {pathname !== '/login' && <Navigation/>}
+                    {pathname !== '/login' && pathname !== '/register' && <Navigation/>}
                     <main className="flex flex-1 flex-col justify-start  px-4 ">
                         <AppRouter/>
                     </main>

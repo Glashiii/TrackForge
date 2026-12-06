@@ -18,3 +18,9 @@ export type UserMeResponse = {
     username: string,
     roles: string
 }
+
+export type RegisterRequest = {
+    username: string,
+    email: string,
+    password: string,
+}

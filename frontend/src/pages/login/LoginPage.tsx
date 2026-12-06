@@ -1,7 +1,7 @@
 import {login} from "../../shared/api/auth-api.ts"
 import {type FormEvent, useState} from "react";
 import {useSessionStore} from "../../shared/auth/session-store.ts";
-import {Navigate} from "react-router";
+import {Link, Navigate} from "react-router";
 
 export default function LoginPage() {
 
@@ -59,9 +59,9 @@ export default function LoginPage() {
                     type="submit" disabled={isSubmitting}>{isSubmitting ? "Logging in" : "Login"}</button>
             </form>
 
+            <Link className="app-link" to="/register">Don't have an account?</Link>
 
-
-            {error && <p role="alert">{error}</p>}
+            {error && <p className="text-red-500" role="alert">{error}</p>}
         </div>
     )
 }

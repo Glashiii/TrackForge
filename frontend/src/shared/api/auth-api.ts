@@ -1,4 +1,4 @@
-import type {AuthRequest, AuthResponse, RefreshTokenRequest} from "./types/auth.ts";
+import type {AuthRequest, AuthResponse, RefreshTokenRequest, RegisterRequest} from "./types/auth.ts";
 import {apiFetch} from "./http.ts";
 
 export async function login(request: AuthRequest): Promise<AuthResponse> {
@@ -17,4 +17,13 @@ export async function refreshSession(request: RefreshTokenRequest): Promise<Auth
     })
 
     return response.json();
+}
+
+export async function register(request: RegisterRequest): Promise<string> {
+    const response = await apiFetch("/auth/register", {
+        method: "POST",
+        body: JSON.stringify(request),
+    })
+
+    return response.text();
 }
