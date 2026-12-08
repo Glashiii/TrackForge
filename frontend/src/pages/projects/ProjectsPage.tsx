@@ -1,13 +1,13 @@
 import {useSessionStore} from "../../shared/auth/session-store.ts";
-import {useMutation, useQuery} from "@tanstack/react-query";
-import {deleteProject, getProjects} from "../../shared/api/project-api.ts";
+import {useQuery} from "@tanstack/react-query";
+import {getProjects} from "../../shared/api/project-api.ts";
 import CreateProjectForm from "./CreateProjectForm.tsx";
 import {useState} from "react";
 import Modal from "../../shared/ui/Modal.tsx";
 import UpdateProjectForm from "./UpdateProjectForm.tsx";
 import ProjectCard from "../../shared/ui/ProjectCard.tsx";
-import {queryClient} from "../../shared/api/query-client.ts";
 import ConfirmDeleteProjectForm from "./ConfirmDeleteProjectForm.tsx";
+import {useDeleteProject} from "../../shared/api/useDeleteProject.ts";
 
 export default function ProjectsPage() {
 
@@ -15,6 +15,7 @@ export default function ProjectsPage() {
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     const [editingProjectId, setEditingProjectId] = useState<number | null>(null);
     const [deletingProjectId, setDeletingProjectId] = useState<number | null>(null);
+    const deleteMutation = useDeleteProject();
 
     const projectsQuery = useQuery({
         queryKey: ["projects"],
@@ -22,19 +23,14 @@ export default function ProjectsPage() {
         enabled: status === "authenticated",
     });
 
-    const deleteMutation = useMutation({
 
-        mutationFn: deleteProject,
-        onSuccess: async () => {
-            await queryClient.invalidateQueries({queryKey: ["projects"]});
-            setDeletingProjectId(null);
-        }
-    });
 
     function handleConfirmDelete() {
-        if (deletingProjectId === null || deleteMutation.isPending) return
+        if (deletingProjectId === null || deleteMutation.isPending) return;
 
-        deleteMutation.mutate(deletingProjectId)
+        deleteMutation.mutate(deletingProjectId, {
+            onSuccess: () => setDeletingProjectId(null),
+        });
     }
 
     const editingProject = projectsQuery.data?.find(
