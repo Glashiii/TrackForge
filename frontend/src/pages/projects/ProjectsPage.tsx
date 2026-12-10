@@ -4,10 +4,10 @@ import {getProjects} from "../../shared/api/project-api.ts";
 import CreateProjectForm from "./CreateProjectForm.tsx";
 import {useState} from "react";
 import Modal from "../../shared/ui/Modal.tsx";
-import UpdateProjectForm from "./UpdateProjectForm.tsx";
+import UpdateProjectDialog from "../../shared/ui/UpdateProjectDialog.tsx";
 import ProjectCard from "../../shared/ui/ProjectCard.tsx";
-import ConfirmDeleteProjectForm from "./ConfirmDeleteProjectForm.tsx";
 import {useDeleteProject} from "../../shared/api/useDeleteProject.ts";
+import DeleteProjectDialog from "../../shared/ui/DeleteProjectDialog.tsx";
 
 export default function ProjectsPage() {
 
@@ -97,33 +97,16 @@ export default function ProjectsPage() {
 
 
             {editingProject && (
-                <Modal
-                    open={editingProjectId !== null}
-                    onClose={() => setEditingProjectId(null)}
-                    title={"Update project"}>
-                    <UpdateProjectForm
-                        // key is not mandatory, because 'open' is unmounting form
-                        key={editingProject?.id}
-                        project={editingProject}
-                        onUpdated={() => setEditingProjectId(null)}/>
-                </Modal>
+                <UpdateProjectDialog project={editingProject} onClose={() => setEditingProjectId(null)}/>
             )}
 
             {deletingProject && (
-                <Modal
-                    open={deletingProjectId !== null}
-                    onClose={() => setDeletingProjectId(null)}
-                    title={"Delete project"}>
-                    <ConfirmDeleteProjectForm
-                        // key is not mandatory, because 'open' is unmounting form
-                        key={editingProject?.id}
-                        project={deletingProject}
-                        isPending={deleteMutation.isPending}
-                        error={deleteMutation.error?.message}
-                        onClose={() => setDeletingProjectId(null)}
-                        onConfirm={(handleConfirmDelete)}
-                    />
-                </Modal>
+
+                <DeleteProjectDialog project={deletingProject}
+                                     onConfirm={handleConfirmDelete}
+                                     onClose={() => setDeletingProjectId(null)}
+                                     isPending={deleteMutation.isPending}
+                                     error={deleteMutation.error} />
             )}
 
         </div>

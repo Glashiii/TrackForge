@@ -4,6 +4,9 @@ import {getProjectById} from "../../shared/api/project-api.ts";
 import {useSessionStore} from "../../shared/auth/session-store.ts";
 import {ApiError} from "../../shared/api/http.ts";
 import {useDeleteProject} from "../../shared/api/useDeleteProject.ts";
+import DeleteProjectDialog from "../../shared/ui/DeleteProjectDialog.tsx";
+import UpdateProjectDialog from "../../shared/ui/UpdateProjectDialog.tsx";
+import {useState} from "react";
 
 export default function ProjectPage() {
 
@@ -13,6 +16,8 @@ export default function ProjectPage() {
     const projectNumberId = Number(projectId);
     const isValidProjectId = (projectNumberId > 0 && Number.isSafeInteger(projectNumberId));
     const deleteMutation = useDeleteProject();
+    const [isDeletingModal, setIsDeletingModal] = useState(false);
+    const [editingProjectId, setEditingProjectId] = useState<number | null>(null);
 
     const projectQuery = useQuery({
         queryKey: ["project", projectNumberId],
@@ -28,7 +33,7 @@ export default function ProjectPage() {
 
     const error = projectQuery.error;
     const projectName = projectQuery.data?.name ?? "Project";
-
+    const project = projectQuery.data
 
 
     const handleDeleteProject = () => {
@@ -37,11 +42,12 @@ export default function ProjectPage() {
             {
                 onSuccess: () => navigate('/projects')
             }
-            );
+        );
     }
 
     return (
-        <div className="flex flex-1 flex-col w-full h-screen mt-4 rounded-2xl shadow p-4 lg:max-w-[67%] mx-auto bg-white">
+        <div
+            className="flex flex-1 flex-col w-full h-screen mt-4 rounded-2xl shadow p-4 lg:max-w-[67%] mx-auto bg-white">
             <div className="flex w-full justify-between pt-4 pb-6">
                 <h1 className="font-bold text-2xl wrap-anywhere">{projectName}</h1>
                 <Link className="app-link text-2xl" to={"/projects"}>Back</Link>
@@ -69,12 +75,30 @@ export default function ProjectPage() {
                                 <p>Project key: {projectQuery.data?.key}</p>
                                 <p className="whitespace-pre-wrap wrap-anywhere">Project
                                     description: {projectQuery.data?.description ? projectQuery.data?.description : "No description"} </p>
-                                <button disabled={deleteMutation.isPending} onClick={handleDeleteProject}>Edit</button>
-                                <button disabled={deleteMutation.isPending} onClick={handleDeleteProject}>Delete</button>
+                                <button type="button" onClick={() => setEditingProjectId(projectNumberId)}>Edit</button>
+                                <button disabled={deleteMutation.isPending} onClick={() => {
+                                    setIsDeletingModal(true)
+                                }}>Delete
+                                </button>
                             </div>
 
                         )}
             </div>
+
+            {project && project.id === editingProjectId && (
+                <UpdateProjectDialog project={project} onClose={() => setEditingProjectId(null)}/>
+            )}
+
+            {(isDeletingModal && project) && (
+                <DeleteProjectDialog project={project}
+                                     onConfirm={handleDeleteProject}
+                                     onClose={() => {
+                                         setIsDeletingModal(false);
+                                     }}
+                                     isPending={deleteMutation.isPending}
+                                     error={deleteMutation.error}/>
+            )}
+
         </div>
     )
 }

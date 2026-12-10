@@ -1,8 +1,6 @@
-import type {ProjectResponse, ProjectUpdateRequest} from "../../shared/api/types/project.ts";
-import {useMutation} from "@tanstack/react-query";
-import {useState} from "react";
-import {updateProject} from "../../shared/api/project-api.ts";
-import {queryClient} from "../../shared/api/query-client.ts";
+import {type FormEvent, useState} from "react";
+import type {ProjectResponse} from "../../shared/api/types/project.ts";
+import {useUpdateProject} from "../../shared/api/useUpdateProject.ts";
 
 type UpdateProjectFormProps = {
     project: ProjectResponse
@@ -12,52 +10,27 @@ type UpdateProjectFormProps = {
 export default function UpdateProjectForm({project, onUpdated}: UpdateProjectFormProps) {
 
     const [projectName, setProjectName] = useState<string>(project.name);
-    const [projectDescription, setProjectDescription] = useState<string>(project.description ? project.description : "");
+    const [projectDescription, setProjectDescription] = useState(project.description ?? "");
     const [validationError, setValidationError] = useState<string | null>(null);
-    const updateMutation = useMutation({
-            mutationFn: (request: ProjectUpdateRequest) => updateProject(project.id, request),
-            onSuccess: async () => {
-                await queryClient.invalidateQueries({
-                    queryKey: ['projects'],
-                });
+    const updateMutation = useUpdateProject();
 
-                setProjectName("");
-                setProjectDescription("");
-
-                onUpdated();
-            }
-        }
-    )
-
-    function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (updateMutation.isPending) return
+        if (updateMutation.isPending) return;
 
         setValidationError(null);
         updateMutation.reset();
 
-        try {
-            if (projectName.trim() === "") {
-                setValidationError("Project name is required");
-                return;
-            }
-
-
-            updateMutation.mutate({
-                name: projectName,
-                description: projectDescription
-            })
-
-
-        } catch (error) {
-            if (error instanceof Error) {
-                setValidationError(error.message);
-            } else {
-                setValidationError("An unexpected error occurred")
-            }
+        if (projectName.trim() === "") {
+            setValidationError("Project name is required");
+            return;
         }
 
+        updateMutation.mutate({
+            projectId: project.id,
+            request: {name: projectName, description: projectDescription},
+        }, {onSuccess: onUpdated});
     }
 
     return (
