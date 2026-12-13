@@ -72,7 +72,7 @@ export default function ProjectsPage() {
 
                     </div>
                 ) : (
-                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {projectsQuery.data.map((project) => (
                             <li key={project.id}>
                                 <ProjectCard project={project}
