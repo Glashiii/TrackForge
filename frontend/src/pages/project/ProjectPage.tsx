@@ -7,6 +7,9 @@ import {useDeleteProject} from "../../shared/api/useDeleteProject.ts";
 import DeleteProjectDialog from "../../shared/ui/DeleteProjectDialog.tsx";
 import UpdateProjectDialog from "../../shared/ui/UpdateProjectDialog.tsx";
 import {useState} from "react";
+import {getBoard} from "../../shared/api/board-api.ts";
+import {getIssues} from "../../shared/api/issues-api.ts";
+import BoardColumn from "./BoardColumn.tsx";
 
 export default function ProjectPage() {
 
@@ -30,6 +33,36 @@ export default function ProjectPage() {
         },
         enabled: status === "authenticated" && isValidProjectId,
     });
+
+    const boardQuery = useQuery(
+        {
+            queryKey: ["board", projectNumberId],
+            queryFn: () => {
+                if (!isValidProjectId) {
+                    throw new Error("Invalid project id");
+                }
+
+                return getBoard(projectNumberId);
+            },
+            enabled: status === "authenticated" && isValidProjectId && projectQuery.isSuccess,
+        }
+    );
+
+    const issuesQuery = useQuery(
+        {
+            queryKey: ["issues", projectNumberId],
+            queryFn: () => {
+                if (!isValidProjectId) {
+                    throw new Error("Invalid project id");
+                }
+
+                return getIssues(projectNumberId);
+            },
+            enabled: status === "authenticated" && isValidProjectId && projectQuery.isSuccess,
+        }
+    );
+
+    const issues = issuesQuery.data ?? [];
 
     const error = projectQuery.error;
     const projectName = projectQuery.data?.name ?? "Project";
@@ -84,6 +117,34 @@ export default function ProjectPage() {
 
                         )}
             </div>
+
+            {projectQuery.isSuccess && (
+                <div>
+                    {boardQuery.isPending ? (
+                        <p role="status" className="text-center">Board is loading...</p>
+                    ) : boardQuery.isError ? (
+                        <p role="alert" className="text-center">{boardQuery.error.message}</p>
+                    ) : (
+                        <>
+                            {issuesQuery.isPending && (
+                                <p role="status" className="text-center">Issues are loading...</p>
+                            )}
+                            {issuesQuery.isError && (
+                                <p role="alert" className="text-center">{issuesQuery.error.message}</p>
+                            )}
+                            <ul className="flex gap-4 mt-4">
+                                {boardQuery.data?.columns.map((column) => {
+                                    const columnIssues = issues
+                                        .filter((issue) => issue.columnId === column.id)
+                                        .sort((a, b) => a.position - b.position);
+
+                                    return <BoardColumn  key={column.id} column={column} issues={columnIssues}/>;
+                                })}
+                            </ul>
+                        </>
+                    )}
+                </div>
+            )}
 
             {project && project.id === editingProjectId && (
                 <UpdateProjectDialog project={project} onClose={() => setEditingProjectId(null)}/>

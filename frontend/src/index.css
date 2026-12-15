@@ -53,4 +53,8 @@
     .app-form {
         @apply flex flex-col gap-2
     }
+
+    .issue-text {
+        font-size: 0.8rem;
+    }
 }
