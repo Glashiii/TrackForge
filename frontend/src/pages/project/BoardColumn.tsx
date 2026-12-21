@@ -17,7 +17,7 @@ export default function BoardColumn({column, issues}: BoardColumnProps) {
             </div>
             <ul>
                 {issues.map(issue => (
-                    <IssueCard issue={issue}></IssueCard>
+                    <IssueCard key={issue.id} issue={issue}></IssueCard>
                 ))}
             </ul>
         </li>
