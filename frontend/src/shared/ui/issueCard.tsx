@@ -20,7 +20,14 @@ export default function IssueCard({issue}: IssueCardProps) {
 
     return (
         <li className="flex flex-col w-full mt-2 p-2 issue-text
-        border border-gray-300 rounded-lg">
+        border border-gray-300 rounded-lg"
+            draggable
+            onDragStart={(event) =>
+            {
+             event.dataTransfer.setData("text/plain", String(issue.id));
+            }
+        }
+        >
             <p>{issue.title}</p>
             <div className="flex w-full justify-between mt-4">
                 <span className={`rounded px-2 py-0.5 text-xs ${typeStyles[issue.type]}`}>

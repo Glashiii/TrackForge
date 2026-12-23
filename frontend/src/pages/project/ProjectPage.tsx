@@ -10,6 +10,8 @@ import {useState} from "react";
 import {getBoard} from "../../shared/api/board-api.ts";
 import {getIssues} from "../../shared/api/issues-api.ts";
 import BoardColumn from "./BoardColumn.tsx";
+import type {IssueMoveRequest} from "../../shared/api/types/issue.ts";
+import {useMoveIssue} from "../../shared/api/useMoveIssue.ts";
 
 export default function ProjectPage() {
 
@@ -18,6 +20,7 @@ export default function ProjectPage() {
     const projectId = useParams().projectId;
     const projectNumberId = Number(projectId);
     const isValidProjectId = (projectNumberId > 0 && Number.isSafeInteger(projectNumberId));
+    const moveIssueMutation = useMoveIssue();
     const deleteMutation = useDeleteProject();
     const [isDeletingModal, setIsDeletingModal] = useState(false);
     const [editingProjectId, setEditingProjectId] = useState<number | null>(null);
@@ -78,10 +81,32 @@ export default function ProjectPage() {
         );
     }
 
+    const handleIssueDrop = (issueId: number, targetColumnId: number) => {
+        // same column case
+        if (issues.find((issue) => issue.id === issueId)?.columnId === targetColumnId) {
+            return;
+        }
+
+        const issuesInColumn = issues.filter(issue => issue.columnId === targetColumnId);
+
+        const request: IssueMoveRequest = {
+            columnId: targetColumnId,
+            position: issuesInColumn.length + 1,
+        }
+
+        moveIssueMutation.mutate(
+            {
+                projectId: projectNumberId,
+                issueId: issueId,
+                request: request
+            }
+        )
+    }
+
     return (
         <div
             className="flex flex-1 flex-col w-full h-screen mt-4 rounded-2xl shadow p-4 lg:max-w-[67%] mx-auto bg-white">
-            <div className="flex w-full justify-between pt-4 pb-6">
+            <div className="flex w-full  justify-between pt-4 pb-6">
                 <h1 className="font-bold text-2xl wrap-anywhere">{projectName}</h1>
                 <Link className="app-link text-2xl" to={"/projects"}>Back</Link>
             </div>
@@ -138,7 +163,7 @@ export default function ProjectPage() {
                                         .filter((issue) => issue.columnId === column.id)
                                         .sort((a, b) => a.position - b.position);
 
-                                    return <BoardColumn  key={column.id} column={column} issues={columnIssues}/>;
+                                    return <BoardColumn  key={column.id} column={column} issues={columnIssues} onIssueDrop={handleIssueDrop}/>;
                                 })}
                             </ul>
                         </>
